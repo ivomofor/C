@@ -1,15 +1,25 @@
-#include <stdio.h>
 #include <stdint.h>
+#include <stdio.h>
 
+struct LED
+{
+    uint8_t id;
+    uint8_t state;
+    uint32_t times_turn_on;
+};
+
+void print_led_info(struct LED led)
+{
+    printf("led id %u\n", (unsigned int)led.id);
+    printf("led state %u\n", (unsigned int)led.state);
+    printf("times turn on %u\n", (unsigned int)led.times_turn_on);
+}
 int main ()
 {
-    uint8_t led_state = 1;
-    uint8_t *led_pointer = &led_state;
-    printf("led state: %u\n", (unsigned int)led_state);
-    printf("led address: %p\n", (void *)&led_state);
-    printf("pointer store address: %p\n", (void *)led_pointer);
-    printf("value through pointer %u\n", (unsigned int)*led_pointer);
-    *led_pointer = 5;
-    printf("led state: %u\n", (unsigned int)led_state);
+    struct LED led = {0};
+    led.id = 1;
+    led.state = 1;
+    led.times_turn_on = 1;
+    print_led_info(led);
     return 0;
-}
+};
